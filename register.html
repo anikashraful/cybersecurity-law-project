@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — CyberShield</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-panel auth-panel--brand">
+      <div>
+        <div style="font-size:64px;margin-bottom:24px;">🛡️</div>
+        <h2 style="color:white;margin-bottom:12px;">Join CyberShield</h2>
+        <p style="color:rgba(255,255,255,0.6);max-width:280px;margin:0 auto;">Get your first compliance assessment done in under 10 minutes.</p>
+        <div style="margin-top:40px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;max-width:300px;margin-left:auto;margin-right:auto;">
+          <div style="color:rgba(255,255,255,0.4);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">Included Free</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:0.875rem;">
+              <span style="width:20px;height:20px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</span>
+              Unlimited assessments
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:0.875rem;">
+              <span style="width:20px;height:20px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</span>
+              Breach incident logging
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:0.875rem;">
+              <span style="width:20px;height:20px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</span>
+              PDF report downloads
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.75);font-size:0.875rem;">
+              <span style="width:20px;height:20px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;">✓</span>
+              6 regulation frameworks
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-form animate-in">
+        <a href="index.html" class="back-link">← Back to home</a>
+        <h2 class="auth-form__title">Create your account</h2>
+        <p class="auth-form__subtitle">Start assessing your compliance posture today.</p>
+
+        <div id="reg-error" class="alert alert--danger" style="display:none;margin-bottom:20px;">
+          <span class="alert__icon">⚠️</span>
+          <div class="alert__body"><p id="reg-error-msg"></p></div>
+        </div>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="first-name">First Name <span class="required">*</span></label>
+            <input type="text" id="first-name" class="form-control" placeholder="Jane" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="last-name">Last Name <span class="required">*</span></label>
+            <input type="text" id="last-name" class="form-control" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group mt-md">
+          <label class="form-label" for="company">Business / Organization <span class="required">*</span></label>
+          <input type="text" id="company" class="form-control" placeholder="Acme Corp" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address <span class="required">*</span></label>
+          <input type="email" id="reg-email" class="form-control" placeholder="jane@acmecorp.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+          <div style="position:relative;">
+            <input type="password" id="reg-password" class="form-control" placeholder="Minimum 8 characters" autocomplete="new-password" oninput="checkPasswordStrength(this.value)" />
+            <button type="button" onclick="togglePw('reg-password', this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--steel);font-size:16px;">👁</button>
+          </div>
+          <div id="pw-strength" style="margin-top:6px;display:none;">
+            <div class="progress-bar" style="height:4px;">
+              <div id="pw-bar" class="progress-bar__fill" style="width:0%;transition:width 0.3s;"></div>
+            </div>
+            <div id="pw-label" style="font-size:0.72rem;margin-top:4px;color:var(--steel);"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password2">Confirm Password <span class="required">*</span></label>
+          <input type="password" id="reg-password2" class="form-control" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <div class="form-check" style="margin-bottom:20px;">
+          <input type="checkbox" id="agree-terms" />
+          <label class="form-check-label" for="agree-terms">
+            I agree to the <a href="#">Terms of Use</a> and acknowledge this is not legal advice.
+          </label>
+        </div>
+
+        <button class="btn btn--primary btn--full btn--lg" onclick="handleRegister()">
+          Create Account
+        </button>
+
+        <p style="text-align:center;font-size:0.875rem;color:var(--text-muted);margin-top:20px;">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+  <script>
+    function togglePw(id, btn) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+      btn.textContent = el.type === 'password' ? '👁' : '🙈';
+    }
+
+    function checkPasswordStrength(pw) {
+      const wrap = document.getElementById('pw-strength');
+      const bar  = document.getElementById('pw-bar');
+      const lbl  = document.getElementById('pw-label');
+      if (!pw) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      let score = 0;
+      if (pw.length >= 8)  score++;
+      if (pw.length >= 12) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      const levels = ['', 'Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'];
+      const colors = ['', '#dc2626', '#d97706', '#d97706', '#059669', '#059669'];
+      bar.style.width = (score * 20) + '%';
+      bar.style.background = colors[score] || '#dc2626';
+      lbl.textContent = levels[score] || 'Very Weak';
+      lbl.style.color = colors[score] || '#dc2626';
+    }
+
+    async function handleRegister() {
+      const errBox = document.getElementById('reg-error');
+      const data = {
+        first_name: document.getElementById('first-name').value.trim(),
+        last_name:  document.getElementById('last-name').value.trim(),
+        company:    document.getElementById('company').value.trim(),
+        email:      document.getElementById('reg-email').value.trim(),
+        password:   document.getElementById('reg-password').value,
+        password2:  document.getElementById('reg-password2').value,
+      };
+
+      if (!data.first_name || !data.last_name || !data.company || !data.email || !data.password) {
+        showError('Please fill in all required fields.'); return;
+      }
+      if (data.password !== data.password2) {
+        showError('Passwords do not match.'); return;
+      }
+      if (data.password.length < 8) {
+        showError('Password must be at least 8 characters.'); return;
+      }
+      if (!document.getElementById('agree-terms').checked) {
+        showError('You must agree to the Terms of Use.'); return;
+      }
+
+      function showError(msg) {
+        document.getElementById('reg-error-msg').textContent = msg;
+        errBox.style.display = 'flex';
+      }
+
+      errBox.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.success) {
+          localStorage.setItem('user', JSON.stringify(result.user));
+          showToast('Account created! Welcome to CyberShield.', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+        } else {
+          showError(result.error || 'Registration failed. Please try again.');
+        }
+      } catch (err) {
+        showError('Cannot reach server. Is the backend running?');
+      }
+    }
+  </script>
+</body>
+</html>

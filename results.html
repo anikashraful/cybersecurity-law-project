@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assessment Results — CyberShield</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🛡️</div>
+        CyberShield
+      </a>
+      <ul class="navbar__links hide-mobile">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="breach.html">Breach Report</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <span id="nav-user" style="color:rgba(255,255,255,0.6);font-size:0.875rem;"></span>
+        <button class="btn btn--ghost btn--sm" onclick="logout()">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Results Header -->
+  <div class="results-header">
+    <div class="container">
+      <a href="dashboard.html" class="back-link" style="color:rgba(255,255,255,0.5);">← Back to Dashboard</a>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:12px;">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:8px;">Compliance Assessment Report</div>
+          <h1 id="results-title">Loading Results…</h1>
+          <p id="results-meta" style="margin-top:8px;"></p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn--ghost" onclick="downloadReport()">⬇ Download PDF</button>
+          <a href="assessment.html" class="btn btn--primary">Run New Assessment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:40px;padding-bottom:60px;">
+
+    <!-- Loading State -->
+    <div id="loading-state" style="text-align:center;padding:60px;">
+      <div style="font-size:48px;margin-bottom:16px;">⏳</div>
+      <h3>Analyzing your responses…</h3>
+      <p>The rules engine is calculating your risk profile.</p>
+    </div>
+
+    <!-- Results Content (hidden until loaded) -->
+    <div id="results-content" style="display:none;">
+
+      <!-- Score Overview -->
+      <div class="grid-2 animate-in" style="margin-bottom:32px;" id="score-overview">
+      </div>
+
+      <!-- Law-by-Law Breakdown -->
+      <div class="card animate-in animate-in-delay-1" style="margin-bottom:32px;" id="law-breakdown">
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card animate-in animate-in-delay-2" style="margin-bottom:32px;" id="recommendations">
+      </div>
+
+      <!-- Next Steps -->
+      <div class="card animate-in animate-in-delay-3" id="next-steps">
+      </div>
+
+    </div>
+
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+  <script>
+    requireAuth();
+    const user = getCurrentUser();
+    if (user) document.getElementById('nav-user').textContent = user.first_name || user.email;
+
+    const params = new URLSearchParams(window.location.search);
+    const assessmentId = params.get('id');
+
+    async function loadResults() {
+      if (!assessmentId) {
+        document.getElementById('loading-state').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state__icon">❌</div>
+            <h3>No assessment ID provided</h3>
+            <p>Please run an assessment first.</p>
+            <a href="assessment.html" class="btn btn--primary btn--sm" style="margin-top:14px;">Start Assessment</a>
+          </div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/assessment/${assessmentId}`, { headers: authHeaders() });
+        const data = await res.json();
+
+        if (!data.success) {
+          document.getElementById('loading-state').innerHTML = `<div class="alert alert--danger"><span class="alert__icon">⚠️</span><div class="alert__body"><p>${data.error || 'Could not load results.'}</p></div></div>`;
+          return;
+        }
+
+        renderResults(data.assessment);
+      } catch (err) {
+        document.getElementById('loading-state').innerHTML = `<div class="alert alert--danger"><span class="alert__icon">⚠️</span><div class="alert__body"><p>Server error. Is the backend running?</p></div></div>`;
+      }
+    }
+
+    function renderResults(a) {
+      document.getElementById('loading-state').style.display = 'none';
+      document.getElementById('results-content').style.display = 'block';
+
+      document.getElementById('results-title').textContent = `Results: ${a.business_name}`;
+      document.getElementById('results-meta').textContent = `Assessment #${a.id} · ${new Date(a.created_at).toLocaleDateString()} · ${a.sector}`;
+
+      const score     = a.score;
+      const riskLabel = score >= 80 ? 'Low Risk' : score >= 60 ? 'Moderate Risk' : score >= 40 ? 'Elevated Risk' : 'High Risk';
+      const riskColor = score >= 80 ? '#059669' : score >= 60 ? '#d97706' : '#dc2626';
+      const riskBadge = score >= 80 ? 'badge--success' : score >= 60 ? 'badge--warning' : 'badge--danger';
+
+      const circum = 2 * Math.PI * 70;
+      const offset = circum - (score / 100) * circum;
+
+      // Score Overview
+      document.getElementById('score-overview').innerHTML = `
+        <div class="card card--elevated" style="display:flex;align-items:center;gap:32px;">
+          <div class="score-ring-wrap">
+            <div class="score-ring" style="width:160px;height:160px;">
+              <svg viewBox="0 0 160 160" width="160" height="160">
+                <circle class="score-ring__bg" cx="80" cy="80" r="70"/>
+                <circle class="score-ring__fill" cx="80" cy="80" r="70"
+                  stroke="${riskColor}"
+                  stroke-dasharray="${circum}"
+                  stroke-dashoffset="${offset}"/>
+              </svg>
+              <div class="score-ring__label">
+                <span class="score-ring__number" style="font-size:2.4rem;">${score}</span>
+                <span class="score-ring__unit">/ 100</span>
+              </div>
+            </div>
+            <span class="score-ring__caption">${riskLabel}</span>
+          </div>
+          <div style="flex:1;">
+            <span class="badge ${riskBadge}" style="margin-bottom:12px;">${riskLabel}</span>
+            <h2 style="margin-bottom:8px;">Compliance Score: ${score}/100</h2>
+            <p style="margin-bottom:16px;">Your organization scored <strong>${score} out of 100</strong> on this compliance assessment. ${
+              score >= 80 ? 'Your controls are strong. Focus on maintaining and improving remaining gaps.' :
+              score >= 60 ? 'You have a reasonable foundation. Key gaps need attention, particularly in higher-risk areas.' :
+              'Significant improvements are needed. Prioritize the critical items below immediately.'
+            }</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${(a.laws_covered || []).map(l => `<span class="badge badge--slate">${l}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="card card--elevated">
+          <h3 style="margin-bottom:16px;">Risk Summary</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--text-muted);font-size:0.875rem;">🔴 Critical Issues</span>
+              <strong style="color:var(--danger);">${a.risk_profile?.critical || 0}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--text-muted);font-size:0.875rem;">🟡 Moderate Issues</span>
+              <strong style="color:var(--warning);">${a.risk_profile?.moderate || 0}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="color:var(--text-muted);font-size:0.875rem;">🟢 Compliant Areas</span>
+              <strong style="color:var(--success);">${a.risk_profile?.compliant || 0}</strong>
+            </div>
+          </div>
+          <hr class="divider">
+          <div>
+            <div style="font-size:0.78rem;color:var(--steel);margin-bottom:4px;">Overall Risk Level</div>
+            <div class="risk-level ${score >= 80 ? 'low' : score >= 50 ? 'medium' : 'high'}">
+              <div class="risk-dot"></div>
+              ${riskLabel}
+            </div>
+          </div>
+        </div>`;
+
+      // Law Breakdown
+      if (a.law_scores && Object.keys(a.law_scores).length > 0) {
+        let lhtml = `<div class="card__header"><div class="card__title">Compliance by Regulation</div><div class="card__subtitle">Score for each framework assessed</div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:4px;">`;
+        for (const [law, sc] of Object.entries(a.law_scores)) {
+          const lc = sc >= 80 ? 'success' : sc >= 50 ? 'warning' : 'danger';
+          const ll = sc >= 80 ? 'Strong' : sc >= 50 ? 'Needs Work' : 'Critical Gaps';
+          lhtml += `
+            <div style="border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="color:var(--navy);">${law}</strong>
+                <span class="badge badge--${lc}">${ll}</span>
+              </div>
+              <div class="progress-bar" style="margin-bottom:6px;">
+                <div class="progress-bar__fill progress-bar__fill--${lc}" style="width:${sc}%;"></div>
+              </div>
+              <div style="text-align:right;font-size:0.85rem;font-weight:600;color:var(--text-muted);">${sc}%</div>
+            </div>`;
+        }
+        lhtml += '</div>';
+        document.getElementById('law-breakdown').innerHTML = lhtml;
+      } else {
+        document.getElementById('law-breakdown').style.display = 'none';
+      }
+
+      // Recommendations
+      if (a.recommendations && a.recommendations.length > 0) {
+        let rhtml = `<div class="card__header"><div class="card__title">Prioritized Recommendations</div><div class="card__subtitle">Ordered by severity — address critical items first</div></div>
+          <div>`;
+        a.recommendations.forEach(r => {
+          const pri = r.priority === 'Critical' ? 'critical' : r.priority === 'Medium' ? 'warning' : 'info';
+          const ico = r.priority === 'Critical' ? '🔴' : r.priority === 'Medium' ? '🟡' : '🔵';
+          const tc  = r.priority === 'Critical' ? 'var(--danger)' : r.priority === 'Medium' ? 'var(--warning)' : 'var(--blue)';
+          rhtml += `
+            <div class="recommendation-item">
+              <div class="recommendation-item__icon recommendation-item__icon--${pri}">${ico}</div>
+              <div style="flex:1;">
+                <div class="recommendation-item__priority" style="color:${tc};">${r.priority} · ${r.law}</div>
+                <div class="recommendation-item__title">${r.title}</div>
+                <div class="recommendation-item__body">${r.description}</div>
+              </div>
+            </div>`;
+        });
+        rhtml += '</div>';
+        document.getElementById('recommendations').innerHTML = rhtml;
+      } else {
+        document.getElementById('recommendations').innerHTML = `
+          <div class="card__header"><div class="card__title">Recommendations</div></div>
+          <div class="alert alert--success"><span class="alert__icon">✅</span><div class="alert__body"><p>No major gaps identified in the completed sections. Continue maintaining your current controls.</p></div></div>`;
+      }
+
+      // Next Steps
+      document.getElementById('next-steps').innerHTML = `
+        <div class="card__header"><div class="card__title">Suggested Next Steps</div><div class="card__subtitle">A practical action plan based on your results</div></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-item__date">Immediate (0–7 days)</div>
+            <div class="timeline-item__title">Address Critical Issues</div>
+            <div class="timeline-item__body">Review the Critical and High-priority recommendations above. Assign ownership and set deadlines for each item.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__date">Short-term (1–4 weeks)</div>
+            <div class="timeline-item__title">Policy & Documentation</div>
+            <div class="timeline-item__body">Draft or update your Privacy Policy, Data Processing Register, and Incident Response Plan.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__date">Medium-term (1–3 months)</div>
+            <div class="timeline-item__title">Technical Controls</div>
+            <div class="timeline-item__body">Implement encryption, MFA, access controls, and monitoring tools identified as gaps.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-item__date">Ongoing</div>
+            <div class="timeline-item__title">Regular Reassessment</div>
+            <div class="timeline-item__body">Run this assessment quarterly. Track score improvements. Consult legal counsel for jurisdiction-specific requirements.</div>
+          </div>
+        </div>
+        <div class="alert alert--warning" style="margin-top:24px;">
+          <span class="alert__icon">⚠️</span>
+          <div class="alert__body">
+            <div class="alert__title">Legal Disclaimer</div>
+            <p>This report is for informational purposes only and does not constitute legal advice. Consult a qualified attorney for compliance requirements specific to your jurisdiction and business.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
+          <button class="btn btn--primary" onclick="downloadReport()">⬇ Download PDF Report</button>
+          <a href="assessment.html" class="btn btn--outline">Run New Assessment</a>
+          <a href="dashboard.html" class="btn btn--outline">Back to Dashboard</a>
+        </div>`;
+    }
+
+    async function downloadReport() {
+      showToast('Generating PDF report…', 'info');
+      try {
+        const res = await fetch(`/api/assessment/${assessmentId}/report`, { headers: authHeaders() });
+        if (!res.ok) throw new Error();
+        const blob = await res.blob();
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href     = url;
+        a.download = `compliance-report-${assessmentId}.pdf`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Report downloaded.', 'success');
+      } catch (err) {
+        showToast('PDF download failed. Is the backend running?', 'error');
+      }
+    }
+
+    loadResults();
+  </script>
+</body>
+</html>

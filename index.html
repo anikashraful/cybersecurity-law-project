@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield — Compliance & Breach Notification System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🛡️</div>
+        CyberShield
+      </a>
+      <ul class="navbar__links hide-mobile">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#laws">Covered Laws</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a href="login.html" class="btn btn--ghost btn--sm">Log In</a>
+        <a href="register.html" class="btn btn--primary btn--sm">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="animate-in">
+        <div class="hero__eyebrow">🔒 Trusted Compliance Platform</div>
+        <h1>Stay <span>Legally Compliant</span> with Data Protection Laws</h1>
+        <p>CyberShield helps small and medium businesses understand their obligations under GDPR, CCPA, HIPAA, and more — with automated risk assessments and instant breach notification drafts.</p>
+        <div class="hero__actions">
+          <a href="register.html" class="btn btn--primary btn--lg">Start Free Assessment</a>
+          <a href="#how-it-works" class="btn btn--ghost btn--lg">See How It Works</a>
+        </div>
+      </div>
+      <div class="hero__card animate-in animate-in-delay-2">
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4);margin-bottom:8px;">Sample Compliance Score</div>
+          <div style="display:flex;align-items:center;gap:20px;">
+            <div class="score-ring-wrap">
+              <div class="score-ring" style="width:90px;height:90px;">
+                <svg viewBox="0 0 90 90" width="90" height="90">
+                  <circle class="score-ring__bg" cx="45" cy="45" r="35"/>
+                  <circle class="score-ring__fill" cx="45" cy="45" r="35"
+                    stroke="#3b82f6"
+                    stroke-dasharray="219.9"
+                    stroke-dashoffset="66"/>
+                </svg>
+                <div class="score-ring__label">
+                  <span class="score-ring__number" style="font-size:1.4rem;color:white;">70</span>
+                  <span class="score-ring__unit" style="color:rgba(255,255,255,0.4);">/ 100</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="color:white;font-weight:600;font-size:1rem;margin-bottom:4px;">Moderate Risk</div>
+              <div style="color:rgba(255,255,255,0.5);font-size:0.8rem;">3 critical items need attention</div>
+              <div style="margin-top:10px;" class="badge badge--warning">GDPR Review Needed</div>
+            </div>
+          </div>
+        </div>
+        <hr style="border-color:rgba(255,255,255,0.1);margin:16px 0;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.8rem;">GDPR Compliance</span>
+            <div style="display:flex;align-items:center;gap:8px;width:120px;">
+              <div class="progress-bar" style="flex:1;">
+                <div class="progress-bar__fill" style="width:65%;"></div>
+              </div>
+              <span style="color:white;font-size:0.8rem;font-weight:600;width:30px;">65%</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.8rem;">CCPA Compliance</span>
+            <div style="display:flex;align-items:center;gap:8px;width:120px;">
+              <div class="progress-bar" style="flex:1;">
+                <div class="progress-bar__fill progress-bar__fill--success" style="width:80%;"></div>
+              </div>
+              <span style="color:white;font-size:0.8rem;font-weight:600;width:30px;">80%</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:rgba(255,255,255,0.6);font-size:0.8rem;">HIPAA Compliance</span>
+            <div style="display:flex;align-items:center;gap:8px;width:120px;">
+              <div class="progress-bar" style="flex:1;">
+                <div class="progress-bar__fill progress-bar__fill--warning" style="width:45%;"></div>
+              </div>
+              <span style="color:white;font-size:0.8rem;font-weight:600;width:30px;">45%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trust Strip ── -->
+  <section style="background:white;border-bottom:1px solid var(--border);padding:20px 0;">
+    <div class="container" style="display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;">
+      <span style="font-size:0.8rem;color:var(--slate);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;">Covers Major Regulations:</span>
+      <span class="badge badge--blue">GDPR</span>
+      <span class="badge badge--blue">CCPA / CPRA</span>
+      <span class="badge badge--blue">HIPAA</span>
+      <span class="badge badge--blue">PIPEDA</span>
+      <span class="badge badge--blue">PDPA</span>
+      <span class="badge badge--blue">LGPD</span>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header animate-in">
+        <div class="section-eyebrow">Why CyberShield</div>
+        <h2>Everything you need to stay compliant</h2>
+        <p style="max-width:540px;margin:0 auto;margin-top:10px;">Built specifically for small and medium businesses who need clear, actionable guidance — not legal jargon.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card animate-in animate-in-delay-1">
+          <div class="feature-card__icon">📋</div>
+          <h3>Multi-Law Assessment</h3>
+          <p>Answer a guided questionnaire covering GDPR, CCPA, HIPAA and more. Our rules engine maps your answers to real legal requirements.</p>
+        </div>
+        <div class="feature-card animate-in animate-in-delay-2">
+          <div class="feature-card__icon">⚡</div>
+          <h3>Instant Risk Scores</h3>
+          <p>Get a calculated Compliance Score with color-coded risk levels and prioritized recommendations within seconds of submission.</p>
+        </div>
+        <div class="feature-card animate-in animate-in-delay-3">
+          <div class="feature-card__icon">📢</div>
+          <h3>Breach Notification</h3>
+          <p>Report incidents through a structured form. The system generates compliant notification letters for affected parties and authorities.</p>
+        </div>
+        <div class="feature-card animate-in animate-in-delay-1">
+          <div class="feature-card__icon">📄</div>
+          <h3>Downloadable Reports</h3>
+          <p>Export your compliance assessment as a PDF — ready to share with management, auditors, or legal counsel.</p>
+        </div>
+        <div class="feature-card animate-in animate-in-delay-2">
+          <div class="feature-card__icon">📊</div>
+          <h3>Dashboard & Tracking</h3>
+          <p>Monitor your compliance journey over time. View historical assessments, track improvements, and log all data breach incidents.</p>
+        </div>
+        <div class="feature-card animate-in animate-in-delay-3">
+          <div class="feature-card__icon">🔐</div>
+          <h3>Secure by Design</h3>
+          <p>Your assessment data is stored securely per-user with session authentication and encrypted passwords. No data sharing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Covered Laws ── -->
+  <section id="laws" style="padding:80px 0;background:var(--navy);">
+    <div class="container">
+      <div class="section-header animate-in" style="color:white;">
+        <div class="section-eyebrow" style="color:#93c5fd;">Regulatory Coverage</div>
+        <h2 style="color:white;">Laws & Regulations We Cover</h2>
+      </div>
+      <div class="grid-3" style="gap:16px;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span style="font-size:24px;">🇪🇺</span>
+            <div>
+              <div style="color:white;font-weight:700;font-size:1rem;">GDPR</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">EU General Data Protection Regulation</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">72-hour breach notification, consent requirements, data subject rights, DPO obligations.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span style="font-size:24px;">🇺🇸</span>
+            <div>
+              <div style="color:white;font-weight:700;font-size:1rem;">CCPA / CPRA</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">California Consumer Privacy Act</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Right to know, delete, opt-out. Consumer data sale restrictions and sensitive data rules.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span style="font-size:24px;">🏥</span>
+            <div>
+              <div style="color:white;font-weight:700;font-size:1rem;">HIPAA</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">Health Insurance Portability Act</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">PHI safeguards, administrative/physical/technical protections, breach rules for healthcare.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span style="font-size:24px;">🇨🇦</span>
+            <div>
+              <div style="color:white;font-weight:700;font-size:1rem;">PIPEDA</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">Personal Information Protection Act</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Canadian private-sector data protection, consent, accuracy, and breach reporting.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span style="font-size:24px;">🇧🇷</span>
+            <div>
+              <div style="color:white;font-weight:700;font-size:1rem;">LGPD</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">Lei Geral de Proteção de Dados</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Brazil's GDPR-like framework covering personal data processing, rights, and DPA oversight.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span style="font-size:24px;">🌐</span>
+            <div>
+              <div style="color:white;font-weight:700;font-size:1rem;">General Principles</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:0.78rem;">Universal Best Practices</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:rgba(255,255,255,0.55);">Security controls, data minimization, access management — applicable across all frameworks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ── -->
+  <section id="how-it-works" style="padding:80px 0;">
+    <div class="container container--narrow">
+      <div class="section-header">
+        <div class="section-eyebrow">Simple Process</div>
+        <h2>Get your Compliance Score in minutes</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:32px;margin-top:40px;">
+        <div style="display:flex;gap:24px;align-items:flex-start;">
+          <div style="width:48px;height:48px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;flex-shrink:0;">1</div>
+          <div>
+            <h3 style="margin-bottom:6px;">Create your account</h3>
+            <p>Register with your business name and email. No credit card required for the base assessment.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;">
+          <div style="width:48px;height:48px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;flex-shrink:0;">2</div>
+          <div>
+            <h3 style="margin-bottom:6px;">Complete the assessment</h3>
+            <p>Answer questions across the laws that apply to your business. The form is modular — skip laws that don't apply.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;">
+          <div style="width:48px;height:48px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;flex-shrink:0;">3</div>
+          <div>
+            <h3 style="margin-bottom:6px;">Get your Risk Profile</h3>
+            <p>Our rules engine calculates a scored profile with prioritized action items. Download as PDF or save to your dashboard.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;">
+          <div style="width:48px;height:48px;background:var(--success);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">✓</div>
+          <div>
+            <h3 style="margin-bottom:6px;">Monitor & report incidents</h3>
+            <p>Use the Breach Assistant if an incident occurs. The system generates ready-to-send notification letters compliant with law.</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px;">
+        <a href="register.html" class="btn btn--primary btn--lg">Create Free Account</a>
+        <p style="margin-top:12px;font-size:0.82rem;color:var(--slate);">No credit card required · Data never sold</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <h3>🛡️ CyberShield</h3>
+          <p>Helping small businesses navigate complex data protection laws with clarity and confidence.</p>
+          <p style="margin-top:10px;font-size:0.78rem;color:rgba(255,255,255,0.3);">⚠️ This tool provides general guidance only and is not legal advice. Consult a qualified attorney for specific legal matters.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Product</h4>
+          <ul class="footer__links">
+            <li><a href="assessment.html">Run Assessment</a></li>
+            <li><a href="breach.html">Report Breach</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Laws Covered</h4>
+          <ul class="footer__links">
+            <li><a href="#">GDPR</a></li>
+            <li><a href="#">CCPA / CPRA</a></li>
+            <li><a href="#">HIPAA</a></li>
+            <li><a href="#">PIPEDA</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 CyberShield Compliance System. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>

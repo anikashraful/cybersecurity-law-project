@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — CyberShield</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Brand Panel -->
+    <div class="auth-panel auth-panel--brand">
+      <div>
+        <div style="font-size:64px;margin-bottom:24px;">🛡️</div>
+        <h2 style="color:white;margin-bottom:12px;">CyberShield</h2>
+        <p style="color:rgba(255,255,255,0.6);max-width:280px;margin:0 auto;">Your compliance dashboard, breach assistant, and risk engine — all in one place.</p>
+        <div style="margin-top:40px;display:flex;flex-direction:column;gap:12px;text-align:left;max-width:300px;margin-left:auto;margin-right:auto;">
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--success);">✓</span> Multi-law compliance assessment
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--success);">✓</span> Instant risk scoring
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--success);">✓</span> Breach notification templates
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.7);font-size:0.875rem;">
+            <span style="color:var(--success);">✓</span> Downloadable PDF reports
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="auth-panel">
+      <div class="auth-form animate-in">
+        <a href="index.html" class="back-link">← Back to home</a>
+        <h2 class="auth-form__title">Welcome back</h2>
+        <p class="auth-form__subtitle">Log in to access your compliance dashboard.</p>
+
+        <div id="login-error" class="alert alert--danger" style="display:none;margin-bottom:20px;">
+          <span class="alert__icon">⚠️</span>
+          <div class="alert__body"><p id="login-error-msg">Invalid email or password.</p></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" class="form-control" placeholder="you@company.com" autocomplete="email" />
+          <div class="form-error">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">
+            Password <span class="required">*</span>
+            <a href="#" style="float:right;font-size:0.78rem;font-weight:400;">Forgot password?</a>
+          </label>
+          <div style="position:relative;">
+            <input type="password" id="password" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" id="toggle-password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--steel);font-size:16px;">👁</button>
+          </div>
+          <div class="form-error">Password is required.</div>
+        </div>
+
+        <div class="form-check" style="margin-bottom:20px;">
+          <input type="checkbox" id="remember" />
+          <label class="form-check-label" for="remember">Keep me logged in for 30 days</label>
+        </div>
+
+        <button class="btn btn--primary btn--full btn--lg" id="login-btn" onclick="handleLogin()">
+          Log In
+        </button>
+
+        <div class="auth-divider" style="margin:24px 0;">or</div>
+
+        <p style="text-align:center;font-size:0.875rem;color:var(--text-muted);">
+          Don't have an account? <a href="register.html">Create one free</a>
+        </p>
+
+        <p style="margin-top:24px;font-size:0.75rem;color:var(--slate);text-align:center;line-height:1.6;">
+          By logging in you agree to our <a href="#">Terms of Use</a> and acknowledge our <a href="#">Privacy Policy</a>. This system does not provide legal advice.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('toggle-password').addEventListener('click', function() {
+      const pw = document.getElementById('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+      this.textContent = pw.type === 'password' ? '👁' : '🙈';
+    });
+
+    document.getElementById('password').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleLogin();
+    });
+
+    async function handleLogin() {
+      const btn = document.getElementById('login-btn');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const errBox = document.getElementById('login-error');
+
+      if (!email || !password) {
+        showToast('Please fill in all fields.', 'error');
+        return;
+      }
+
+      btn.classList.add('btn--loading');
+      btn.disabled = true;
+      errBox.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.success) {
+          localStorage.setItem('user', JSON.stringify(data.user));
+          showToast('Login successful! Redirecting…', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+        } else {
+          document.getElementById('login-error-msg').textContent = data.error || 'Invalid credentials.';
+          errBox.style.display = 'flex';
+          btn.classList.remove('btn--loading');
+          btn.disabled = false;
+        }
+      } catch (err) {
+        document.getElementById('login-error-msg').textContent = 'Cannot connect to server. Is the backend running?';
+        errBox.style.display = 'flex';
+        btn.classList.remove('btn--loading');
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Breach — CyberShield</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🛡️</div>
+        CyberShield
+      </a>
+      <ul class="navbar__links hide-mobile">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="breach.html" class="active">Breach Report</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <span id="nav-user" style="color:rgba(255,255,255,0.6);font-size:0.875rem;"></span>
+        <button class="btn btn--ghost btn--sm" onclick="logout()">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">Navigation</div>
+        <ul class="sidebar__nav">
+          <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+          <li><a href="assessment.html"><span class="nav-icon">📋</span> New Assessment</a></li>
+          <li><a href="breach.html" class="active"><span class="nav-icon">🚨</span> Report Breach</a></li>
+        </ul>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">Breach Timeline</div>
+        <ul class="sidebar__nav">
+          <li><a href="#"><span class="nav-icon">⏱</span> GDPR: 72 hours to DPA</a></li>
+          <li><a href="#"><span class="nav-icon">⏱</span> HIPAA: 60 days</a></li>
+          <li><a href="#"><span class="nav-icon">⏱</span> CCPA: 30 days</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header animate-in">
+        <div class="page-header__eyebrow">Incident Management</div>
+        <h1>Data Breach Incident Report</h1>
+        <p>Document this incident accurately. The system will generate compliant notification letters for regulators and affected individuals.</p>
+      </div>
+
+      <div class="alert alert--danger animate-in animate-in-delay-1" style="margin-bottom:28px;">
+        <span class="alert__icon">🚨</span>
+        <div class="alert__body">
+          <div class="alert__title">Time-Sensitive — Act Immediately</div>
+          <p>GDPR requires notifying your supervisory authority within <strong>72 hours</strong> of discovering a breach. HIPAA requires notification within <strong>60 days</strong>. Do not delay documentation.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+        <!-- Main Form -->
+        <div class="card animate-in animate-in-delay-2" style="grid-column:1/-1;">
+          <h3 style="margin-bottom:20px;">Incident Details</h3>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Incident Title / Reference <span class="required">*</span></label>
+              <input type="text" id="incident-title" class="form-control" placeholder="e.g. Database Exposure — Customer PII" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type of Incident <span class="required">*</span></label>
+              <select id="incident-type" class="form-control">
+                <option value="">— Select type —</option>
+                <option>Unauthorized Access</option>
+                <option>Ransomware / Malware</option>
+                <option>Phishing Attack</option>
+                <option>Accidental Disclosure</option>
+                <option>Lost / Stolen Device</option>
+                <option>Insider Threat</option>
+                <option>Third-Party Breach</option>
+                <option>SQL Injection / Web Attack</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Date Incident Occurred <span class="required">*</span></label>
+              <input type="date" id="incident-date" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date Incident Discovered <span class="required">*</span></label>
+              <input type="date" id="discovery-date" class="form-control" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Severity Level <span class="required">*</span></label>
+              <select id="severity" class="form-control" onchange="updateSeverityIndicator(this.value)">
+                <option value="">— Select severity —</option>
+                <option value="Low">Low — minimal risk, unlikely to affect individuals</option>
+                <option value="Medium">Medium — some risk, limited scope</option>
+                <option value="High">High — significant risk to individuals' rights</option>
+                <option value="Critical">Critical — high-risk requiring urgent notification</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimated Number of Affected Individuals</label>
+              <input type="number" id="affected-count" class="form-control" placeholder="e.g. 500" min="0" />
+            </div>
+          </div>
+
+          <div id="severity-indicator" style="display:none;margin-bottom:20px;">
+            <!-- JS-populated severity card -->
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description of Incident <span class="required">*</span></label>
+            <textarea id="incident-desc" class="form-control" rows="4" placeholder="Describe what happened, how it was discovered, what systems or data were involved..."></textarea>
+          </div>
+
+          <h3 style="margin-bottom:16px;margin-top:8px;">Data Affected</h3>
+          <div class="form-group">
+            <label class="form-label">Types of Data Compromised <span class="required">*</span></label>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px;">
+              <label class="form-check"><input type="checkbox" name="data-types" value="Names/Contact Info" /> <span class="form-check-label">Names / Contact Information</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Financial Data" /> <span class="form-check-label">Financial / Payment Data</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Health Data" /> <span class="form-check-label">Health / Medical Data (PHI)</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Government IDs" /> <span class="form-check-label">Government IDs / SSN</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Login Credentials" /> <span class="form-check-label">Login Credentials / Passwords</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Biometric Data" /> <span class="form-check-label">Biometric Data</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Children's Data" /> <span class="form-check-label">Children's Data (under 13/16)</span></label>
+              <label class="form-check"><input type="checkbox" name="data-types" value="Other" /> <span class="form-check-label">Other Personal Data</span></label>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom:16px;margin-top:8px;">Response Actions Taken</h3>
+          <div class="form-group">
+            <label class="form-label">Immediate containment actions taken</label>
+            <textarea id="containment" class="form-control" rows="3" placeholder="e.g. Isolated affected server, revoked compromised credentials, patched vulnerability..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Applicable Regulations (select all that apply)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <label class="form-check"><input type="checkbox" name="applicable-laws" value="GDPR" /> <span class="form-check-label">GDPR</span></label>
+              <label class="form-check"><input type="checkbox" name="applicable-laws" value="CCPA" /> <span class="form-check-label">CCPA / CPRA</span></label>
+              <label class="form-check"><input type="checkbox" name="applicable-laws" value="HIPAA" /> <span class="form-check-label">HIPAA</span></label>
+              <label class="form-check"><input type="checkbox" name="applicable-laws" value="PIPEDA" /> <span class="form-check-label">PIPEDA</span></label>
+              <label class="form-check"><input type="checkbox" name="applicable-laws" value="Other" /> <span class="form-check-label">Other</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Contact Person for This Incident</label>
+            <div class="grid-2">
+              <input type="text" id="contact-name" class="form-control" placeholder="Full Name" />
+              <input type="email" id="contact-email" class="form-control" placeholder="email@company.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Additional Notes</label>
+            <textarea id="incident-notes" class="form-control" rows="2" placeholder="Anything else relevant to the incident..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn--danger btn--lg" id="submit-breach-btn" onclick="submitBreach()">
+              🚨 Log Incident &amp; Generate Notifications
+            </button>
+            <button class="btn btn--outline" onclick="window.history.back()">Cancel</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Notification Letters (populated after submit) -->
+      <div id="notification-output" style="display:none;margin-top:32px;">
+        <h2 style="margin-bottom:20px;">📩 Generated Notification Letters</h2>
+        <div id="notification-cards"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+  <script>
+    requireAuth();
+    const user = getCurrentUser();
+    if (user) document.getElementById('nav-user').textContent = user.first_name || user.email;
+
+    // Set default dates to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('discovery-date').value = today;
+
+    function updateSeverityIndicator(val) {
+      const wrap = document.getElementById('severity-indicator');
+      if (!val) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      const map = {
+        Low:      { cls:'info',    icon:'ℹ️', msg:'Low severity incidents may not require individual notification, but should be documented and assessed.' },
+        Medium:   { cls:'warning', icon:'⚠️', msg:'Medium severity incidents may require regulatory notification. Assess whether individual notification is necessary.' },
+        High:     { cls:'danger',  icon:'🚨', msg:'High severity — regulatory notification likely required. GDPR: notify DPA within 72 hours. Consider notifying affected individuals.' },
+        Critical: { cls:'danger',  icon:'🔴', msg:'CRITICAL — immediate action required. Notify regulators NOW. Legal counsel should be involved immediately.' }
+      };
+      const s = map[val];
+      wrap.innerHTML = `<div class="alert alert--${s.cls}"><span class="alert__icon">${s.icon}</span><div class="alert__body"><p>${s.msg}</p></div></div>`;
+    }
+
+    async function submitBreach() {
+      const btn = document.getElementById('submit-breach-btn');
+
+      const required = {
+        'incident-title': 'Incident Title',
+        'incident-type': 'Incident Type',
+        'incident-date': 'Incident Date',
+        'discovery-date': 'Discovery Date',
+        'severity': 'Severity Level',
+        'incident-desc': 'Incident Description'
+      };
+      for (const [id, label] of Object.entries(required)) {
+        if (!document.getElementById(id).value.trim()) {
+          showToast(`Please fill in: ${label}`, 'error');
+          return;
+        }
+      }
+
+      const dataTypes = [...document.querySelectorAll('input[name="data-types"]:checked')].map(c => c.value);
+      if (dataTypes.length === 0) {
+        showToast('Please select at least one type of data compromised.', 'error');
+        return;
+      }
+
+      btn.classList.add('btn--loading');
+      btn.disabled = true;
+
+      const payload = {
+        title:          document.getElementById('incident-title').value.trim(),
+        incident_type:  document.getElementById('incident-type').value,
+        incident_date:  document.getElementById('incident-date').value,
+        discovery_date: document.getElementById('discovery-date').value,
+        severity:       document.getElementById('severity').value,
+        affected_count: parseInt(document.getElementById('affected-count').value) || 0,
+        description:    document.getElementById('incident-desc').value.trim(),
+        data_types:     dataTypes,
+        containment:    document.getElementById('containment').value.trim(),
+        applicable_laws: [...document.querySelectorAll('input[name="applicable-laws"]:checked')].map(c => c.value),
+        contact_name:   document.getElementById('contact-name').value.trim(),
+        contact_email:  document.getElementById('contact-email').value.trim(),
+        notes:          document.getElementById('incident-notes').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/breach/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showToast('Incident logged. Notification letters generated.', 'success');
+          renderNotifications(data.notifications, data.incident_id);
+          btn.textContent = '✓ Incident Logged';
+          btn.classList.remove('btn--loading');
+          btn.classList.add('btn--outline');
+          document.getElementById('notification-output').style.display = 'block';
+          document.getElementById('notification-output').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          showToast(data.error || 'Submission failed.', 'error');
+          btn.classList.remove('btn--loading');
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showToast('Server error. Is the backend running?', 'error');
+        btn.classList.remove('btn--loading');
+        btn.disabled = false;
+      }
+    }
+
+    function renderNotifications(notifications, incidentId) {
+      if (!notifications || notifications.length === 0) return;
+      const wrap = document.getElementById('notification-cards');
+      wrap.innerHTML = '';
+      notifications.forEach(n => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.marginBottom = '20px';
+        card.innerHTML = `
+          <div class="card__header">
+            <div>
+              <div class="card__title">${n.title}</div>
+              <div class="card__subtitle">${n.recipient}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <span class="badge badge--warning">${n.law}</span>
+              <button class="btn btn--outline btn--sm" onclick="copyToClipboard(this, 'letter-${n.law}')">📋 Copy</button>
+            </div>
+          </div>
+          <pre id="letter-${n.law}" style="white-space:pre-wrap;font-family:'DM Mono',monospace;font-size:0.82rem;background:var(--off-white);padding:20px;border-radius:var(--radius);color:var(--text);line-height:1.7;overflow-x:auto;">${escapeHtml(n.body)}</pre>`;
+        wrap.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function copyToClipboard(btn, id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✓ Copied';
+        setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

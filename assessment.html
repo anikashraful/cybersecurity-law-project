@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Assessment — CyberShield</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🛡️</div>
+        CyberShield
+      </a>
+      <ul class="navbar__links hide-mobile">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="assessment.html" class="active">Assessment</a></li>
+        <li><a href="breach.html">Breach Report</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <span id="nav-user" style="color:rgba(255,255,255,0.6);font-size:0.875rem;"></span>
+        <button class="btn btn--ghost btn--sm" onclick="logout()">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">Navigation</div>
+        <ul class="sidebar__nav">
+          <li><a href="dashboard.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+          <li><a href="assessment.html" class="active"><span class="nav-icon">📋</span> New Assessment</a></li>
+          <li><a href="breach.html"><span class="nav-icon">🚨</span> Report Breach</a></li>
+        </ul>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">Assessment Steps</div>
+        <ul class="sidebar__nav" id="sidebar-steps">
+          <li><a href="#" onclick="goToStep(0)" id="ss-0" class="active"><span class="nav-icon">🏢</span> Business Profile</a></li>
+          <li><a href="#" onclick="goToStep(1)" id="ss-1"><span class="nav-icon">🇪🇺</span> GDPR</a></li>
+          <li><a href="#" onclick="goToStep(2)" id="ss-2"><span class="nav-icon">🇺🇸</span> CCPA / CPRA</a></li>
+          <li><a href="#" onclick="goToStep(3)" id="ss-3"><span class="nav-icon">🏥</span> HIPAA</a></li>
+          <li><a href="#" onclick="goToStep(4)" id="ss-4"><span class="nav-icon">🔐</span> General Security</a></li>
+          <li><a href="#" onclick="goToStep(5)" id="ss-5"><span class="nav-icon">✅</span> Review & Submit</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header animate-in">
+        <div class="page-header__eyebrow">Compliance Assessment</div>
+        <h1>Self-Assessment Questionnaire</h1>
+        <p>Answer each section honestly. Your answers are used to calculate your risk profile and generate specific recommendations.</p>
+      </div>
+
+      <!-- Wizard Steps -->
+      <div class="wizard-steps animate-in animate-in-delay-1" id="wizard-steps">
+        <div class="wizard-step active" id="ws-0">
+          <div class="wizard-step__dot active">1</div>
+          <span class="wizard-step__label">Business</span>
+        </div>
+        <div class="wizard-step__line" id="wl-0"></div>
+        <div class="wizard-step" id="ws-1">
+          <div class="wizard-step__dot">2</div>
+          <span class="wizard-step__label">GDPR</span>
+        </div>
+        <div class="wizard-step__line" id="wl-1"></div>
+        <div class="wizard-step" id="ws-2">
+          <div class="wizard-step__dot">3</div>
+          <span class="wizard-step__label">CCPA</span>
+        </div>
+        <div class="wizard-step__line" id="wl-2"></div>
+        <div class="wizard-step" id="ws-3">
+          <div class="wizard-step__dot">4</div>
+          <span class="wizard-step__label">HIPAA</span>
+        </div>
+        <div class="wizard-step__line" id="wl-3"></div>
+        <div class="wizard-step" id="ws-4">
+          <div class="wizard-step__dot">5</div>
+          <span class="wizard-step__label">Security</span>
+        </div>
+        <div class="wizard-step__line" id="wl-4"></div>
+        <div class="wizard-step" id="ws-5">
+          <div class="wizard-step__dot">6</div>
+          <span class="wizard-step__label">Submit</span>
+        </div>
+      </div>
+
+      <div class="card animate-in animate-in-delay-2" style="max-width:760px;">
+
+        <!-- ── Step 0: Business Profile ── -->
+        <section class="form-section active" id="step-0">
+          <h2 style="margin-bottom:6px;">Business Profile</h2>
+          <p style="margin-bottom:24px;">Tell us about your organization so we can tailor the assessment.</p>
+
+          <div class="form-group">
+            <label class="form-label">Business Name <span class="required">*</span></label>
+            <input type="text" id="biz-name" class="form-control" placeholder="Acme Corp" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Industry Sector <span class="required">*</span></label>
+              <select id="biz-sector" class="form-control">
+                <option value="">— Select —</option>
+                <option>Healthcare</option>
+                <option>Finance / Banking</option>
+                <option>Retail / E-Commerce</option>
+                <option>Technology / SaaS</option>
+                <option>Education</option>
+                <option>Non-Profit</option>
+                <option>Government</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company Size <span class="required">*</span></label>
+              <select id="biz-size" class="form-control">
+                <option value="">— Select —</option>
+                <option>1–10 employees</option>
+                <option>11–50 employees</option>
+                <option>51–250 employees</option>
+                <option>250+ employees</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Countries / Regions Where You Operate <span class="required">*</span></label>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <label class="form-check"><input type="checkbox" name="regions" value="EU" /> <span class="form-check-label">European Union (GDPR)</span></label>
+              <label class="form-check"><input type="checkbox" name="regions" value="California" /> <span class="form-check-label">California, USA (CCPA)</span></label>
+              <label class="form-check"><input type="checkbox" name="regions" value="USA" /> <span class="form-check-label">United States (HIPAA, etc.)</span></label>
+              <label class="form-check"><input type="checkbox" name="regions" value="Canada" /> <span class="form-check-label">Canada (PIPEDA)</span></label>
+              <label class="form-check"><input type="checkbox" name="regions" value="Brazil" /> <span class="form-check-label">Brazil (LGPD)</span></label>
+              <label class="form-check"><input type="checkbox" name="regions" value="Other" /> <span class="form-check-label">Other</span></label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you handle personal data of individuals? <span class="required">*</span></label>
+            <select id="handles-personal-data" class="form-control">
+              <option value="">— Select —</option>
+              <option value="yes">Yes — we collect, store, or process personal data</option>
+              <option value="limited">Limited — only basic contact info</option>
+              <option value="no">No — we do not handle personal data</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Approximate number of data subjects (customers/users)</label>
+            <select id="data-subjects" class="form-control">
+              <option value="">— Select —</option>
+              <option>Under 100</option>
+              <option>100–1,000</option>
+              <option>1,000–10,000</option>
+              <option>10,000–100,000</option>
+              <option>100,000+</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- ── Step 1: GDPR ── -->
+        <section class="form-section" id="step-1">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-size:24px;">🇪🇺</span>
+            <h2>GDPR — General Data Protection Regulation</h2>
+          </div>
+          <p style="margin-bottom:6px;">Applies to any organization that processes personal data of EU residents.</p>
+          <div class="alert alert--info" style="margin-bottom:24px;">
+            <span class="alert__icon">ℹ️</span>
+            <div class="alert__body"><p>Even if your business is outside the EU, GDPR applies if you serve EU customers.</p></div>
+          </div>
+
+          <div class="law-module active" id="gdpr-mod-1">
+            <div class="law-module__header" onclick="toggleModule('gdpr-mod-1')">
+              <div class="law-module__title">📄 Lawful Basis &amp; Consent</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you have a documented lawful basis for each personal data processing activity?</label>
+                <select name="gdpr_lawful_basis" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — fully documented for all activities</option>
+                  <option value="1">Partially — some activities documented</option>
+                  <option value="0">No — not documented</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">When relying on consent, do you obtain it in a clear, affirmative, and revocable manner?</label>
+                <select name="gdpr_consent" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — explicit, granular consent with easy withdrawal</option>
+                  <option value="1">Partially — some gaps in consent management</option>
+                  <option value="0">No — pre-ticked boxes or bundled consent</option>
+                  <option value="-1">Not applicable — we don't rely on consent</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="law-module" id="gdpr-mod-2">
+            <div class="law-module__header" onclick="toggleModule('gdpr-mod-2')">
+              <div class="law-module__title">👤 Data Subject Rights</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you have processes to handle data subject requests (access, deletion, portability, rectification)?</label>
+                <select name="gdpr_dsr" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — documented process, responded within 30 days</option>
+                  <option value="1">Partially — process exists but not fully documented</option>
+                  <option value="0">No — no formal process</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="law-module" id="gdpr-mod-3">
+            <div class="law-module__header" onclick="toggleModule('gdpr-mod-3')">
+              <div class="law-module__title">🚨 Breach Notification</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you have a data breach response plan with the ability to notify the supervisory authority within 72 hours?</label>
+                <select name="gdpr_breach_plan" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — documented, tested response plan</option>
+                  <option value="1">Partially — plan exists but not tested</option>
+                  <option value="0">No — no breach response plan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="law-module" id="gdpr-mod-4">
+            <div class="law-module__header" onclick="toggleModule('gdpr-mod-4')">
+              <div class="law-module__title">🏢 DPO &amp; Records</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you maintain a Record of Processing Activities (RoPA) as required by Article 30?</label>
+                <select name="gdpr_ropa" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — complete and regularly updated</option>
+                  <option value="1">Partially — incomplete or outdated records</option>
+                  <option value="0">No</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Have you designated a Data Protection Officer (DPO) if required?</label>
+                <select name="gdpr_dpo" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — DPO appointed and registered</option>
+                  <option value="1">Not required for our organization, but we have a privacy contact</option>
+                  <option value="0">No — unsure if required or not appointed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Step 2: CCPA ── -->
+        <section class="form-section" id="step-2">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-size:24px;">🇺🇸</span>
+            <h2>CCPA / CPRA — California Consumer Privacy Act</h2>
+          </div>
+          <p style="margin-bottom:6px;">Applies if you do business in California and meet certain thresholds.</p>
+          <div class="alert alert--info" style="margin-bottom:24px;">
+            <span class="alert__icon">ℹ️</span>
+            <div class="alert__body"><p>CCPA applies if you have annual revenue &gt; $25M, handle data of 100K+ consumers, or derive 50%+ revenue from selling data.</p></div>
+          </div>
+
+          <div class="law-module active" id="ccpa-mod-1">
+            <div class="law-module__header" onclick="toggleModule('ccpa-mod-1')">
+              <div class="law-module__title">🔍 Right to Know &amp; Access</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you provide consumers a way to request what personal information you have collected about them?</label>
+                <select name="ccpa_right_to_know" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — online portal and toll-free number provided</option>
+                  <option value="1">Partially — email-based process only</option>
+                  <option value="0">No</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Do you have an updated and accessible Privacy Policy disclosing your data collection categories?</label>
+                <select name="ccpa_privacy_policy" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — updated within last 12 months, prominently linked</option>
+                  <option value="1">Yes — but outdated (over 12 months old)</option>
+                  <option value="0">No privacy policy or not CCPA-compliant</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="law-module" id="ccpa-mod-2">
+            <div class="law-module__header" onclick="toggleModule('ccpa-mod-2')">
+              <div class="law-module__title">🚫 Right to Opt-Out &amp; Delete</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you provide a "Do Not Sell or Share My Personal Information" opt-out mechanism?</label>
+                <select name="ccpa_opt_out" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — clearly visible link on homepage</option>
+                  <option value="1">Partially — present but hard to find</option>
+                  <option value="0">No — we sell data but no opt-out</option>
+                  <option value="-1">Not applicable — we do not sell personal data</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Can consumers request deletion of their personal information?</label>
+                <select name="ccpa_deletion" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — process exists and requests honored within 45 days</option>
+                  <option value="1">Partially — process exists but delays occur</option>
+                  <option value="0">No formal deletion process</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Step 3: HIPAA ── -->
+        <section class="form-section" id="step-3">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-size:24px;">🏥</span>
+            <h2>HIPAA — Health Insurance Portability &amp; Accountability Act</h2>
+          </div>
+          <p style="margin-bottom:6px;">Applies to covered entities (healthcare providers, plans) and their business associates.</p>
+          <div class="alert alert--warning" style="margin-bottom:24px;">
+            <span class="alert__icon">⚠️</span>
+            <div class="alert__body"><p>If you handle Protected Health Information (PHI), HIPAA violations can result in fines up to $1.9M per violation category.</p></div>
+          </div>
+
+          <div class="law-module active" id="hipaa-mod-1">
+            <div class="law-module__header" onclick="toggleModule('hipaa-mod-1')">
+              <div class="law-module__title">🏥 Applicability</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Does your organization handle Protected Health Information (PHI)?</label>
+                <select name="hipaa_applicable" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — we are a covered entity or business associate</option>
+                  <option value="1">Possibly — we handle some health-related data</option>
+                  <option value="0">No — HIPAA does not apply to us</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="law-module" id="hipaa-mod-2">
+            <div class="law-module__header" onclick="toggleModule('hipaa-mod-2')">
+              <div class="law-module__title">🔒 Safeguards</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you have Administrative Safeguards (workforce training, access management policies)?</label>
+                <select name="hipaa_admin" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — documented policies, regular training, access controls</option>
+                  <option value="1">Partially — some policies but not comprehensive</option>
+                  <option value="0">No formal administrative safeguards</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Do you have Physical Safeguards (facility access controls, workstation security)?</label>
+                <select name="hipaa_physical" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — locked facilities, clean desk policy, device encryption</option>
+                  <option value="1">Partially — some physical controls</option>
+                  <option value="0">No formal physical safeguards</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Do you have Technical Safeguards (access controls, audit logs, encryption in transit and at rest)?</label>
+                <select name="hipaa_technical" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — encryption, MFA, audit logging fully implemented</option>
+                  <option value="1">Partially — some technical controls</option>
+                  <option value="0">No formal technical safeguards</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="law-module" id="hipaa-mod-3">
+            <div class="law-module__header" onclick="toggleModule('hipaa-mod-3')">
+              <div class="law-module__title">📋 Business Associate Agreements</div>
+              <span class="law-module__toggle">▾</span>
+            </div>
+            <div class="law-module__body">
+              <div class="form-group">
+                <label class="form-label">Do you have signed Business Associate Agreements (BAAs) with all vendors who access PHI?</label>
+                <select name="hipaa_baa" class="form-control assessment-field">
+                  <option value="">— Select —</option>
+                  <option value="2">Yes — BAAs in place with all relevant vendors</option>
+                  <option value="1">Partially — some vendors without BAAs</option>
+                  <option value="0">No BAAs in place</option>
+                  <option value="-1">Not applicable — no external vendors with PHI access</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Step 4: General Security ── -->
+        <section class="form-section" id="step-4">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-size:24px;">🔐</span>
+            <h2>General Cybersecurity Controls</h2>
+          </div>
+          <p style="margin-bottom:24px;">Universal best practices required across all regulatory frameworks.</p>
+
+          <div class="form-group">
+            <label class="form-label">Do you have a documented Information Security Policy?</label>
+            <select name="sec_policy" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — documented, reviewed annually, communicated to all staff</option>
+              <option value="1">Partially — informal policy exists</option>
+              <option value="0">No formal policy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Is encryption used for data in transit and data at rest?</label>
+            <select name="sec_encryption" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — TLS/HTTPS for transit, AES-256 or equivalent at rest</option>
+              <option value="1">Partially — only transit or only at rest</option>
+              <option value="0">No encryption</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you enforce Multi-Factor Authentication (MFA) for all systems accessing personal data?</label>
+            <select name="sec_mfa" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — MFA enforced across all systems</option>
+              <option value="1">Partially — MFA for some systems only</option>
+              <option value="0">No MFA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you conduct regular security training for all employees?</label>
+            <select name="sec_training" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — annual training with phishing simulations</option>
+              <option value="1">Partially — occasional training</option>
+              <option value="0">No formal security training</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you perform regular backups and test recovery procedures?</label>
+            <select name="sec_backup" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — automated daily backups, tested quarterly</option>
+              <option value="1">Partially — backups exist but not regularly tested</option>
+              <option value="0">No backup strategy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you perform regular vulnerability assessments or penetration testing?</label>
+            <select name="sec_pentest" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — annual third-party pen test plus quarterly vulnerability scans</option>
+              <option value="1">Partially — internal scans but no pen testing</option>
+              <option value="0">No security testing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you maintain an access control policy with least-privilege principles?</label>
+            <select name="sec_access" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — role-based access control, quarterly access reviews</option>
+              <option value="1">Partially — basic access controls</option>
+              <option value="0">No formal access control policy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Do you have an Incident Response Plan?</label>
+            <select name="sec_irt" class="form-control assessment-field">
+              <option value="">— Select —</option>
+              <option value="2">Yes — documented IRP, tested through tabletop exercises</option>
+              <option value="1">Partially — plan exists but not tested</option>
+              <option value="0">No incident response plan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional notes or context (optional)</label>
+            <textarea id="assessment-notes" class="form-control" placeholder="Any additional context about your security posture, recent audits, certifications (ISO 27001, SOC 2), etc."></textarea>
+          </div>
+        </section>
+
+        <!-- ── Step 5: Review & Submit ── -->
+        <section class="form-section" id="step-5">
+          <h2 style="margin-bottom:6px;">Review &amp; Submit</h2>
+          <p style="margin-bottom:24px;">Review your responses before submitting. The rules engine will generate your compliance risk profile.</p>
+
+          <div class="alert alert--info" style="margin-bottom:24px;">
+            <span class="alert__icon">ℹ️</span>
+            <div class="alert__body">
+              <div class="alert__title">Legal Disclaimer</div>
+              <p>This assessment provides general guidance only. It is not a substitute for professional legal advice. Consult a qualified attorney for compliance matters specific to your organization.</p>
+            </div>
+          </div>
+
+          <div id="review-summary">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="form-check" style="margin:20px 0;">
+            <input type="checkbox" id="confirm-accurate" />
+            <label class="form-check-label" for="confirm-accurate">
+              I confirm that my answers are accurate to the best of my knowledge and I understand this is not legal advice.
+            </label>
+          </div>
+
+          <button class="btn btn--primary btn--lg btn--full" id="submit-btn" onclick="submitAssessment()">
+            🚀 Submit Assessment &amp; Generate Report
+          </button>
+        </section>
+
+        <!-- Navigation buttons -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--border);">
+          <button class="btn btn--outline" id="btn-prev" onclick="prevStep()" style="display:none;">← Previous</button>
+          <div style="flex:1;"></div>
+          <button class="btn btn--primary" id="btn-next" onclick="nextStep()">Next Step →</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+  <script>
+    requireAuth();
+    const user = getCurrentUser();
+    if (user) document.getElementById('nav-user').textContent = user.first_name || user.email;
+
+    let currentStep = 0;
+    const totalSteps = 6;
+
+    function goToStep(n) {
+      if (n < 0 || n >= totalSteps) return;
+
+      // Hide old, show new section
+      document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`step-${n}`).classList.add('active');
+
+      // Update wizard dots
+      for (let i = 0; i < totalSteps; i++) {
+        const dot  = document.querySelector(`#ws-${i} .wizard-step__dot`);
+        const step = document.getElementById(`ws-${i}`);
+        const line = document.getElementById(`wl-${i}`);
+        dot.className = 'wizard-step__dot ' + (i < n ? 'done' : i === n ? 'active' : '');
+        step.className = 'wizard-step ' + (i < n ? 'done' : i === n ? 'active' : '');
+        if (line) line.className = 'wizard-step__line ' + (i < n ? 'done' : '');
+
+        // sidebar
+        const ss = document.getElementById(`ss-${i}`);
+        if (ss) ss.className = i === n ? 'active' : '';
+      }
+
+      document.getElementById('btn-prev').style.display = n === 0 ? 'none' : 'inline-flex';
+      document.getElementById('btn-next').style.display = n === totalSteps - 1 ? 'none' : 'inline-flex';
+      document.getElementById('submit-btn').style.display = n === totalSteps - 1 ? 'flex' : 'none';
+
+      if (n === totalSteps - 1) buildReviewSummary();
+
+      currentStep = n;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      if (currentStep === 0) {
+        if (!document.getElementById('biz-name').value.trim() ||
+            !document.getElementById('biz-sector').value ||
+            !document.getElementById('biz-size').value) {
+          showToast('Please fill in all required business profile fields.', 'error');
+          return;
+        }
+      }
+      goToStep(currentStep + 1);
+    }
+
+    function prevStep() { goToStep(currentStep - 1); }
+
+    function toggleModule(id) {
+      document.getElementById(id).classList.toggle('active');
+    }
+
+    function buildReviewSummary() {
+      const fields = document.querySelectorAll('.assessment-field');
+      const answered = [...fields].filter(f => f.value !== '').length;
+      document.getElementById('review-summary').innerHTML = `
+        <div class="card" style="background:var(--off-white);border-radius:var(--radius);">
+          <h4 style="margin-bottom:12px;">Assessment Summary</h4>
+          <div style="display:flex;gap:24px;flex-wrap:wrap;">
+            <div><span style="font-size:0.78rem;color:var(--steel);">Business</span><br><strong>${document.getElementById('biz-name').value || '—'}</strong></div>
+            <div><span style="font-size:0.78rem;color:var(--steel);">Sector</span><br><strong>${document.getElementById('biz-sector').value || '—'}</strong></div>
+            <div><span style="font-size:0.78rem;color:var(--steel);">Size</span><br><strong>${document.getElementById('biz-size').value || '—'}</strong></div>
+            <div><span style="font-size:0.78rem;color:var(--steel);">Questions Answered</span><br><strong>${answered} / ${fields.length}</strong></div>
+          </div>
+        </div>`;
+    }
+
+    async function submitAssessment() {
+      if (!document.getElementById('confirm-accurate').checked) {
+        showToast('Please confirm the accuracy of your answers.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.classList.add('btn--loading');
+      btn.disabled = true;
+
+      // Collect all answers
+      const answers = {};
+      document.querySelectorAll('.assessment-field').forEach(f => {
+        if (f.name && f.value !== '') answers[f.name] = parseFloat(f.value);
+      });
+
+      // Collect regions
+      const regions = [...document.querySelectorAll('input[name="regions"]:checked')].map(r => r.value);
+
+      const payload = {
+        business_name:    document.getElementById('biz-name').value.trim(),
+        sector:           document.getElementById('biz-sector').value,
+        company_size:     document.getElementById('biz-size').value,
+        regions,
+        handles_personal_data: document.getElementById('handles-personal-data').value,
+        data_subjects:    document.getElementById('data-subjects').value,
+        notes:            document.getElementById('assessment-notes').value,
+        answers
+      };
+
+      try {
+        const res = await fetch('/api/assessment/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Assessment submitted! Loading your results…', 'success');
+          setTimeout(() => { window.location.href = `results.html?id=${data.assessment_id}`; }, 900);
+        } else {
+          showToast(data.error || 'Submission failed. Try again.', 'error');
+          btn.classList.remove('btn--loading');
+          btn.disabled = false;
+        }
+      } catch (err) {
+        showToast('Server error. Is the backend running?', 'error');
+        btn.classList.remove('btn--loading');
+        btn.disabled = false;
+      }
+    }
+
+    // Init
+    goToStep(0);
+  </script>
+</body>
+</html>

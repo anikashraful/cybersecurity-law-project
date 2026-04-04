@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CyberShield</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <div class="navbar__logo-icon">🛡️</div>
+        CyberShield
+      </a>
+      <ul class="navbar__links hide-mobile">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="breach.html">Breach Report</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <span id="nav-user" style="color:rgba(255,255,255,0.6);font-size:0.875rem;"></span>
+        <button class="btn btn--ghost btn--sm" onclick="logout()">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">Main</div>
+        <ul class="sidebar__nav">
+          <li><a href="dashboard.html" class="active"><span class="nav-icon">📊</span> Dashboard</a></li>
+          <li><a href="assessment.html"><span class="nav-icon">📋</span> New Assessment</a></li>
+          <li><a href="breach.html"><span class="nav-icon">🚨</span> Report Breach</a></li>
+        </ul>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">History</div>
+        <ul class="sidebar__nav">
+          <li><a href="#assessments-section"><span class="nav-icon">📁</span> Past Assessments</a></li>
+          <li><a href="#incidents-section"><span class="nav-icon">🗂️</span> Incident Log</a></li>
+        </ul>
+      </div>
+      <div class="sidebar__section">
+        <div class="sidebar__section-title">Resources</div>
+        <ul class="sidebar__nav">
+          <li><a href="#"><span class="nav-icon">📖</span> GDPR Guide</a></li>
+          <li><a href="#"><span class="nav-icon">📖</span> CCPA Guide</a></li>
+          <li><a href="#"><span class="nav-icon">📖</span> HIPAA Guide</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <div class="page-header animate-in">
+        <div class="page-header__eyebrow">Overview</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+          <div>
+            <h1 id="dash-greeting">Your Compliance Dashboard</h1>
+            <p id="dash-subtitle">Here's a summary of your current compliance posture.</p>
+          </div>
+          <div class="page-header__actions">
+            <a href="assessment.html" class="btn btn--primary">+ New Assessment</a>
+            <a href="breach.html" class="btn btn--outline">🚨 Report Breach</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid-4 animate-in animate-in-delay-1" id="stat-cards" style="margin-bottom:32px;">
+        <div class="stat-card">
+          <div class="stat-card__icon">📋</div>
+          <div class="stat-card__label">Total Assessments</div>
+          <div class="stat-card__value" id="stat-total">—</div>
+          <div class="stat-card__change up" id="stat-total-change"></div>
+        </div>
+        <div class="stat-card stat-card--success">
+          <div class="stat-card__icon">✅</div>
+          <div class="stat-card__label">Latest Score</div>
+          <div class="stat-card__value" id="stat-score">—</div>
+          <div class="stat-card__change" id="stat-score-label"></div>
+        </div>
+        <div class="stat-card stat-card--warning">
+          <div class="stat-card__icon">🚨</div>
+          <div class="stat-card__label">Open Incidents</div>
+          <div class="stat-card__value" id="stat-incidents">—</div>
+          <div class="stat-card__change" id="stat-incidents-label"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__icon">⚡</div>
+          <div class="stat-card__label">Critical Actions</div>
+          <div class="stat-card__value" id="stat-critical">—</div>
+          <div class="stat-card__change down" id="stat-critical-label"></div>
+        </div>
+      </div>
+
+      <!-- Score Breakdown -->
+      <div class="grid-2 animate-in animate-in-delay-2" style="margin-bottom:32px;" id="score-section">
+        <div class="card card--elevated">
+          <div class="card__header">
+            <div>
+              <div class="card__title">Overall Compliance Score</div>
+              <div class="card__subtitle">Based on your latest assessment</div>
+            </div>
+            <span id="score-badge" class="badge badge--slate">No data</span>
+          </div>
+          <div id="score-content">
+            <div class="empty-state" style="padding:30px;">
+              <div class="empty-state__icon">📊</div>
+              <h3>No Assessment Yet</h3>
+              <p>Run your first assessment to see your score.</p>
+              <a href="assessment.html" class="btn btn--primary btn--sm" style="margin-top:14px;">Start Assessment</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--elevated">
+          <div class="card__header">
+            <div class="card__title">Compliance by Regulation</div>
+            <div class="card__subtitle">Per-framework breakdown</div>
+          </div>
+          <div id="law-breakdown">
+            <div class="empty-state" style="padding:30px;">
+              <div class="empty-state__icon">📋</div>
+              <h3>Run an Assessment</h3>
+              <p>Law-by-law breakdown will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Assessments -->
+      <div class="card animate-in animate-in-delay-3" style="margin-bottom:32px;" id="assessments-section">
+        <div class="card__header">
+          <div>
+            <div class="card__title">Assessment History</div>
+            <div class="card__subtitle">All past compliance assessments</div>
+          </div>
+          <a href="assessment.html" class="btn btn--outline btn--sm">+ New</a>
+        </div>
+        <div id="assessments-table-wrap">
+          <div class="empty-state">
+            <div class="empty-state__icon">📁</div>
+            <h3>No assessments yet</h3>
+            <p>Your completed assessments will appear here.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incident Log -->
+      <div class="card animate-in animate-in-delay-4" id="incidents-section">
+        <div class="card__header">
+          <div>
+            <div class="card__title">Incident Log</div>
+            <div class="card__subtitle">All reported data breach incidents</div>
+          </div>
+          <a href="breach.html" class="btn btn--danger btn--sm">🚨 Report</a>
+        </div>
+        <div id="incidents-table-wrap">
+          <div class="empty-state">
+            <div class="empty-state__icon">🗂️</div>
+            <h3>No incidents logged</h3>
+            <p>Reported breach incidents will appear here.</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+  <script>
+    // Auth guard
+    requireAuth();
+
+    // Greet user
+    const user = getCurrentUser();
+    if (user) {
+      document.getElementById('nav-user').textContent = user.first_name || user.email;
+      document.getElementById('dash-greeting').textContent = `Welcome back, ${user.first_name || 'User'}`;
+    }
+
+    // Load dashboard data
+    async function loadDashboard() {
+      try {
+        const res = await fetch('/api/dashboard', { headers: authHeaders() });
+        const data = await res.json();
+
+        if (!data.success) return;
+
+        const d = data.data;
+
+        // Stat cards
+        document.getElementById('stat-total').textContent = d.total_assessments ?? 0;
+        document.getElementById('stat-incidents').textContent = d.open_incidents ?? 0;
+        document.getElementById('stat-critical').textContent = d.critical_actions ?? 0;
+
+        if (d.latest_score !== null && d.latest_score !== undefined) {
+          const score = d.latest_score;
+          document.getElementById('stat-score').textContent = score;
+          const level = score >= 80 ? 'Low Risk' : score >= 50 ? 'Moderate Risk' : 'High Risk';
+          document.getElementById('stat-score-label').textContent = level;
+          document.getElementById('stat-incidents-label').textContent = d.open_incidents > 0 ? 'Needs attention' : 'No open incidents';
+          document.getElementById('stat-critical-label').textContent = d.critical_actions > 0 ? 'Immediate action required' : 'No critical issues';
+
+          // Score ring
+          const clr = score >= 80 ? '#059669' : score >= 50 ? '#d97706' : '#dc2626';
+          const badgeClass = score >= 80 ? 'badge--success' : score >= 50 ? 'badge--warning' : 'badge--danger';
+          const badgeLabel = score >= 80 ? 'Low Risk' : score >= 50 ? 'Moderate Risk' : 'High Risk';
+          const badge = document.getElementById('score-badge');
+          badge.className = `badge ${badgeClass}`;
+          badge.textContent = badgeLabel;
+
+          const circumference = 2 * Math.PI * 54;
+          const offset = circumference - (score / 100) * circumference;
+          document.getElementById('score-content').innerHTML = `
+            <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+              <div class="score-ring-wrap">
+                <div class="score-ring" style="width:140px;height:140px;">
+                  <svg viewBox="0 0 120 120" width="140" height="140">
+                    <circle class="score-ring__bg" cx="60" cy="60" r="54"/>
+                    <circle class="score-ring__fill" cx="60" cy="60" r="54"
+                      stroke="${clr}"
+                      stroke-dasharray="${circumference}"
+                      stroke-dashoffset="${offset}"/>
+                  </svg>
+                  <div class="score-ring__label">
+                    <span class="score-ring__number">${score}</span>
+                    <span class="score-ring__unit">/ 100</span>
+                  </div>
+                </div>
+                <span class="score-ring__caption">${badgeLabel}</span>
+              </div>
+              <div style="flex:1;min-width:160px;">
+                <p style="font-size:0.875rem;margin-bottom:12px;">Your compliance score is based on answers to the assessment questionnaire. A score above 80 indicates strong compliance posture.</p>
+                <a href="assessment.html" class="btn btn--outline btn--sm">Reassess Now</a>
+              </div>
+            </div>`;
+        }
+
+        // Law breakdown
+        if (d.law_scores && Object.keys(d.law_scores).length > 0) {
+          let html = '<div style="display:flex;flex-direction:column;gap:14px;">';
+          for (const [law, score] of Object.entries(d.law_scores)) {
+            const clr = score >= 80 ? 'success' : score >= 50 ? 'warning' : 'danger';
+            html += `
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+                  <span style="font-weight:600;font-size:0.875rem;color:var(--navy);">${law}</span>
+                  <span style="font-size:0.875rem;font-weight:600;color:var(--text-muted);">${score}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar__fill progress-bar__fill--${clr}" style="width:${score}%;"></div>
+                </div>
+              </div>`;
+          }
+          html += '</div>';
+          document.getElementById('law-breakdown').innerHTML = html;
+        }
+
+        // Assessments table
+        if (d.assessments && d.assessments.length > 0) {
+          let rows = d.assessments.map(a => {
+            const risk = a.score >= 80 ? 'success' : a.score >= 50 ? 'warning' : 'danger';
+            const label = a.score >= 80 ? 'Low Risk' : a.score >= 50 ? 'Moderate' : 'High Risk';
+            return `<tr>
+              <td>${a.id}</td>
+              <td>${new Date(a.created_at).toLocaleDateString()}</td>
+              <td><span class="badge badge--${risk}">${label}</span></td>
+              <td><strong>${a.score}/100</strong></td>
+              <td class="tag-list">${(a.laws || []).map(l => `<span class="badge badge--slate">${l}</span>`).join('')}</td>
+              <td>
+                <a href="results.html?id=${a.id}" class="btn btn--outline btn--sm">View</a>
+              </td>
+            </tr>`;
+          }).join('');
+          document.getElementById('assessments-table-wrap').innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Date</th><th>Risk Level</th><th>Score</th><th>Laws Covered</th><th></th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }
+
+        // Incidents table
+        if (d.incidents && d.incidents.length > 0) {
+          let rows = d.incidents.map(i => {
+            const sev = i.severity === 'High' ? 'danger' : i.severity === 'Medium' ? 'warning' : 'blue';
+            return `<tr>
+              <td>${i.id}</td>
+              <td>${new Date(i.incident_date).toLocaleDateString()}</td>
+              <td>${i.incident_type}</td>
+              <td><span class="badge badge--${sev}">${i.severity}</span></td>
+              <td>${i.affected_count ?? '?'}</td>
+              <td><span class="badge badge--slate">${i.status}</span></td>
+              <td><a href="breach.html?id=${i.id}" class="btn btn--outline btn--sm">View</a></td>
+            </tr>`;
+          }).join('');
+          document.getElementById('incidents-table-wrap').innerHTML = `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Date</th><th>Type</th><th>Severity</th><th>Affected</th><th>Status</th><th></th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }
+
+      } catch (err) {
+        console.error('Dashboard load error:', err);
+        showToast('Could not load dashboard data.', 'error');
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>
